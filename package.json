@@ -1,0 +1,41 @@
+{
+  "name": "ptcg-set-downloader",
+  "version": "1.0.0",
+  "description": "Download Pokemon TCG card images and catalog metadata for a set from the official Asian Pokemon card website.",
+  "type": "module",
+  "bin": {
+    "ptcg-set-downloader": "dist/ptcg-set-downloader.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun build ptcg-set-downloader.ts --target=node --packages=external --outfile=dist/ptcg-set-downloader.js",
+    "typecheck": "bunx tsc --noEmit",
+    "prepack": "bun run build",
+    "prepublishOnly": "bun run typecheck"
+  },
+  "keywords": [
+    "pokemon",
+    "ptcg",
+    "tcg",
+    "cards",
+    "downloader",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=20.18.1"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/cli-progress": "^3.11.6"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "cli-progress": "^3.12.0"
+  }
+}
