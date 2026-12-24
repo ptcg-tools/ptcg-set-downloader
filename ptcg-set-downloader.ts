@@ -54,7 +54,7 @@ async function fetchText(url: string): Promise<string> {
 
 function usage(): never {
   console.error(
-    "Usage: ptcg-set-downloader.ts <expansionCode> -o <outputFolder> [-t <timeoutMs>] [--index-only]",
+    "Usage: ptcg-set-downloader.ts <expansionCode|catalogUrl> -o <outputFolder> [-t <timeoutMs>] [--index-only]",
   );
   process.exit(1);
 }
@@ -76,9 +76,9 @@ async function main() {
     usage();
   }
 
-  const expansionCode = parsed.positionals[0];
+  const input = parsed.positionals[0];
   const outputFolder = parsed.values.output;
-  if (!expansionCode || !outputFolder) usage();
+  if (!input || !outputFolder) usage();
 
   const timeoutMs =
     parsed.values.timeout === undefined ? 500 : Number(parsed.values.timeout);
@@ -87,12 +87,29 @@ async function main() {
     usage();
   }
 
-  const encodedCode = encodeURIComponent(expansionCode);
-  const baseUrl = `${ORIGIN}${LIST_PATH}?expansionCodes=${encodedCode}`;
-  const pageUrl = (pageNo: number) =>
-    pageNo === 1
-      ? baseUrl
-      : `${ORIGIN}${LIST_PATH}?pageNo=${pageNo}&expansionCodes=${encodedCode}`;
+  let baseUrl: string;
+  let pageUrl: (pageNo: number) => string;
+
+  if (/^https?:\/\//i.test(input)) {
+    const catalogUrl = new URL(input);
+    if (!catalogUrl.searchParams.get("expansionCodes")) {
+      throw new Error(`Catalog URL is missing the expansionCodes parameter: ${input}`);
+    }
+    catalogUrl.searchParams.delete("pageNo");
+    baseUrl = catalogUrl.href;
+    pageUrl = (pageNo) => {
+      const url = new URL(baseUrl);
+      if (pageNo > 1) url.searchParams.set("pageNo", String(pageNo));
+      return url.href;
+    };
+  } else {
+    const encodedCode = encodeURIComponent(input);
+    baseUrl = `${ORIGIN}${LIST_PATH}?expansionCodes=${encodedCode}`;
+    pageUrl = (pageNo) =>
+      pageNo === 1
+        ? baseUrl
+        : `${ORIGIN}${LIST_PATH}?pageNo=${pageNo}&expansionCodes=${encodedCode}`;
+  }
 
   const errors: ReportError[] = [];
   let cards: CardEntry[] = [];
@@ -110,6 +127,9 @@ async function main() {
     throw new Error(
       `Could not parse card count from .resultNumber (got "${totalFilesText}")`,
     );
+  }
+  if (totalFiles === 0) {
+    throw new Error(`No cards found for "${input}" (${baseUrl}); check the expansion code`);
   }
 
   const totalPagesText = $first(".resultSummary .resultTotalPages")

@@ -2,6 +2,8 @@
 
 Download Pokemon TCG card images and catalog metadata for a set from the official Asian Pokemon card website.
 
+Get the set URL from [卡牌 | 訓練家網站](https://asia.pokemon-card.com/tw/card-search/).
+
 The CLI fetches the set's catalog pages from
 `https://asia.pokemon-card.com/tw/card-search/list/?expansionCodes=<expansionCode>`,
 downloads every card image sequentially, and writes `download-index.json` (card URLs) and `download-report.json` (download results).
@@ -28,14 +30,14 @@ npx ptcg-set-downloader M5 -o ./m5
 ## Usage
 
 ```text
-ptcg-set-downloader <expansionCode> -o <output_folder> [-t <timeoutMs>] [--index-only]
+ptcg-set-downloader <expansionCode|catalogUrl> -o <output_folder> [-t <timeoutMs>] [--index-only]
 ```
 
-| Argument / Option       | Description                                                    |
-| ----------------------- | -------------------------------------------------------------- |
-| `<expansionCode>`       | Set expansion code, e.g. `M5`                                  |
-| `-o, --output <folder>` | Output folder for images, `download-index.json`, and `download-report.json` (created if needed) |
-| `-t, --timeout <ms>`    | Delay between image downloads in milliseconds (default: `500`) |
+| Argument / Option       | Description                                                                                               |
+| ----------------------- | --------------------------------------------------------------------------------------------------------- |
+| `<expansionCode>`       | Set expansion code, e.g. `M5`, or a catalog URL such as `https://asia.pokemon-card.com/tw/card-search/list/?expansionCodes=M5` |
+| `-o, --output <folder>` | Output folder for images, `download-index.json`, and `download-report.json` (created if needed)           |
+| `-t, --timeout <ms>`    | Delay between image downloads in milliseconds (default: `500`)                                            |
 | `--index-only`          | Fetch catalog pages and write `download-index.json` only; skip image downloads and `download-report.json` |
 
 ### Example
