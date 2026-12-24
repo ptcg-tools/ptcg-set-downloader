@@ -33,12 +33,12 @@ npx @leesei/ptcg-set-downloader M5 -o ./m5
 ptcg-set-downloader <expansionCode|catalogUrl> -o <output_folder> [-t <timeoutMs>] [--index-only]
 ```
 
-| Argument / Option       | Description                                                                                               |
-| ----------------------- | --------------------------------------------------------------------------------------------------------- |
+| Argument / Option       | Description                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `<expansionCode>`       | Set expansion code, e.g. `M5`, or a catalog URL such as `https://asia.pokemon-card.com/tw/card-search/list/?expansionCodes=M5` |
-| `-o, --output <folder>` | Output folder for images, `download-index.json`, and `download-report.json` (created if needed)           |
-| `-t, --timeout <ms>`    | Delay between image downloads in milliseconds (default: `500`)                                            |
-| `--index-only`          | Fetch catalog pages and write `download-index.json` only; skip image downloads and `download-report.json` |
+| `-o, --output <folder>` | Output folder for images, `download-index.json`, and `download-report.json` (created if needed)                                |
+| `-t, --timeout <ms>`    | Delay between image downloads in milliseconds (default: `500`)                                                                 |
+| `--index-only`          | Fetch catalog pages and write `download-index.json` only; skip image downloads and `download-report.json`                      |
 
 ### Example
 
@@ -88,6 +88,16 @@ The command:
 ```
 
 If any image or catalog page fails, the error is included in `download-report.json`'s `errors` and the command reports it at the end.
+
+### Cover Image
+
+Download the cover image from [卡牌 | 訓練家網站](https://asia.pokemon-card.com/tw/card-search/).
+Save the processed image as `_cover.webp` in the output folder, following the naming convention.
+
+```sh
+magick _cover.png -resize 1000x -fuzz 20% -trim +repage _cover.webp
+imgmini -f webp _cover.webp
+```
 
 ## Development
 

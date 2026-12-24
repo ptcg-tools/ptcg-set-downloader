@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "ptcg-set-downloader",
+      "name": "@leesei/ptcg-set-downloader",
       "dependencies": {
         "@leesei/ptcg-set-common": "^1.0.0",
         "cheerio": "^1.2.0",
@@ -19,7 +19,7 @@
     },
   },
   "packages": {
-    "@leesei/ptcg-set-common": ["@leesei/ptcg-set-common@1.0.0", "", { "dependencies": { "ajv": "^8.17.1", "ajv-formats": "^3.0.1" } }, "sha512-tA0+mXAiraMI7BafgrL3c2aAJ3uXWeMCn4fdJ7WtfhRNMwsOTy7zqiG81UIyqTZCgE6vgp7ijXwMfOwDAzLWTQ=="],
+    "@leesei/ptcg-set-common": ["@leesei/ptcg-set-common@1.1.0", "", { "dependencies": { "ajv": "^8.17.1", "ajv-formats": "^3.0.1" } }, "sha512-zS4gKpjEc5EN9MFCfjcwuY+HyLIrCNp7HRBufQNsJsrZRYAP/WN7DOO0wU1XzQX3831ZVNWca6wnaTF/TqGvgg=="],
 
     "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
 

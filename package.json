@@ -35,9 +35,9 @@
     "typescript": "^7"
   },
   "dependencies": {
+    "@leesei/ptcg-set-common": "^1.0.0",
     "cheerio": "^1.2.0",
-    "cli-progress": "^3.12.0",
-    "@leesei/ptcg-set-common": "^1.0.0"
+    "cli-progress": "^3.12.0"
   },
   "publishConfig": {
     "access": "public"
