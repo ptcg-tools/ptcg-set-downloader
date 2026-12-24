@@ -1,5 +1,5 @@
 {
-  "name": "ptcg-set-downloader",
+  "name": "@leesei/ptcg-set-downloader",
   "version": "1.0.0",
   "description": "Download Pokemon TCG card images and catalog metadata for a set from the official Asian Pokemon card website.",
   "type": "module",
@@ -36,6 +36,7 @@
   },
   "dependencies": {
     "cheerio": "^1.2.0",
-    "cli-progress": "^3.12.0"
+    "cli-progress": "^3.12.0",
+    "@leesei/ptcg-set-common": "file:../ptcg-set-common"
   }
 }

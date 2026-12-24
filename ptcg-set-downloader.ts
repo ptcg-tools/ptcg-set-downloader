@@ -4,19 +4,19 @@ import { Presets, SingleBar } from "cli-progress";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import {
+  DOWNLOAD_INDEX_FILE,
+  DOWNLOAD_INDEX_SCHEMA_VERSION,
+  DOWNLOAD_REPORT_FILE,
+  DOWNLOAD_REPORT_SCHEMA_VERSION,
+  type CardEntry,
+  type DownloadIndex,
+  type DownloadReport,
+  type ReportError,
+} from "@leesei/ptcg-set-common";
 
 const ORIGIN = "https://asia.pokemon-card.com";
 const LIST_PATH = "/tw/card-search/list/";
-
-type CardEntry = {
-  detailsUrl: string;
-  imageUrl: string;
-};
-
-type ReportError = {
-  url: string;
-  error: string;
-};
 
 const sleep = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -155,17 +155,18 @@ async function main() {
   await mkdir(outputFolder, { recursive: true });
 
   if (parsed.values["index-only"]) {
-    const index = {
+    const index: DownloadIndex = {
+      version: DOWNLOAD_INDEX_SCHEMA_VERSION,
       url: baseUrl,
       createdAt: new Date().toISOString(),
       cards,
     };
     await writeFile(
-      path.join(outputFolder, "download-index.json"),
+      path.join(outputFolder, DOWNLOAD_INDEX_FILE),
       JSON.stringify(index, null, 2) + "\n",
     );
 
-    console.log(`Wrote download-index.json with ${cards.length} cards`);
+    console.log(`Wrote ${DOWNLOAD_INDEX_FILE} with ${cards.length} cards`);
     if (errors.length > 0) {
       console.error(`Errors (${errors.length}):`);
       for (const err of errors) {
@@ -218,13 +219,15 @@ async function main() {
 
   const createdAt = new Date().toISOString();
 
-  const index = {
+  const index: DownloadIndex = {
+    version: DOWNLOAD_INDEX_SCHEMA_VERSION,
     url: baseUrl,
     createdAt,
     cards,
   };
 
-  const report = {
+  const report: DownloadReport = {
+    version: DOWNLOAD_REPORT_SCHEMA_VERSION,
     createdAt,
     total: totalFiles,
     downloaded: downloaded.length,
@@ -232,12 +235,12 @@ async function main() {
   };
 
   await writeFile(
-    path.join(outputFolder, "download-index.json"),
+    path.join(outputFolder, DOWNLOAD_INDEX_FILE),
     JSON.stringify(index, null, 2) + "\n",
   );
 
   await writeFile(
-    path.join(outputFolder, "download-report.json"),
+    path.join(outputFolder, DOWNLOAD_REPORT_FILE),
     JSON.stringify(report, null, 2) + "\n",
   );
 
