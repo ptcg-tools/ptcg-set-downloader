@@ -37,6 +37,9 @@
   "dependencies": {
     "cheerio": "^1.2.0",
     "cli-progress": "^3.12.0",
-    "@leesei/ptcg-set-common": "file:../ptcg-set-common"
+    "@leesei/ptcg-set-common": "^1.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

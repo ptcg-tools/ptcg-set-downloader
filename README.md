@@ -1,4 +1,4 @@
-# ptcg-set-downloader
+# @leesei/ptcg-set-downloader
 
 Download Pokemon TCG card images and catalog metadata for a set from the official Asian Pokemon card website.
 
@@ -18,13 +18,13 @@ Note: the search page may still have cards missing. Cross reference this and man
 Install globally from npm:
 
 ```sh
-npm install -g ptcg-set-downloader
+npm install -g @leesei/ptcg-set-downloader
 ```
 
 Or run it without installing:
 
 ```sh
-npx ptcg-set-downloader M5 -o ./m5
+npx @leesei/ptcg-set-downloader M5 -o ./m5
 ```
 
 ## Usage
@@ -63,6 +63,7 @@ The command:
 
 ```json
 {
+  "version": 1,
   "url": "https://asia.pokemon-card.com/tw/card-search/list/?expansionCodes=M5",
   "createdAt": "2026-12-20T12:00:00.000Z",
   "cards": [
@@ -78,6 +79,7 @@ The command:
 
 ```json
 {
+  "version": 1,
   "createdAt": "2026-12-20T12:00:00.000Z",
   "total": 118,
   "downloaded": 118,
@@ -106,3 +108,7 @@ You can also run the TypeScript source directly with Bun:
 ```sh
 bun ptcg-set-downloader.ts M5 -o ./cards/m5 -t 500
 ```
+
+## License
+
+MIT
